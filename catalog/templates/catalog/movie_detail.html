@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+  <a class="text-link back-link" href="{% url 'catalog:list' %}">← В каталог</a>
+  <article class="detail-layout">
+    <div class="detail-art movie-art" aria-hidden="true">
+      <span class="movie-year">{{ movie.year }}</span>
+      <span class="movie-art-title">{{ movie.title }}</span>
+      <span class="movie-art-genre">CINEMATCH COLLECTION</span>
+    </div>
+    <div class="detail-info">
+      <p class="eyebrow">{{ movie.genre }}</p>
+      <h1>{{ movie.title }}</h1>
+      <p class="detail-score">★ {{ movie.rating|floatformat:1 }} <span>/ 10</span></p>
+      <dl class="facts-list">
+        <div><dt>Год выпуска</dt><dd>{{ movie.year }}</dd></div>
+        <div><dt>Длительность</dt><dd>{{ movie.duration }} мин.</dd></div>
+        <div><dt>Возраст фильма</dt><dd>{{ movie.get_age }} лет</dd></div>
+        <div><dt>Жанр</dt><dd>{{ movie.genre|default:"Не указан" }}</dd></div>
+      </dl>
+      {% if movie.rating >= 8 %}
+        <p class="recommendation-note">Высокий рейтинг — хороший повод познакомиться с этой историей.</p>
+      {% else %}
+        <p class="recommendation-note">У каждой истории есть свой зритель. Возможно, это ваш фильм.</p>
+      {% endif %}
+      <a class="btn btn-primary" href="{% url 'reviews:list' %}">Посмотреть оценки зрителей</a>
+    </div>
+  </article>
+{% endblock %}

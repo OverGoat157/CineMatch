@@ -1,0 +1,16 @@
+{% load static %}
+<header class="site-header">
+  <nav class="container site-nav" aria-label="Основная навигация">
+    <a class="brand" href="{% url 'homepage:index' %}">
+      <img src="{% static 'homepage/img/logo.svg' %}" alt="" width="34" height="34">
+      CineMatch<span class="brand-dot">.</span>
+    </a>
+    {% with namespace=request.resolver_match.namespace %}
+      <div class="nav-links">
+        <a href="{% url 'homepage:index' %}" {% if namespace == 'homepage' %}aria-current="page"{% endif %}>Главная</a>
+        <a href="{% url 'catalog:list' %}" {% if namespace == 'catalog' %}aria-current="page"{% endif %}>Фильмы</a>
+        <a href="{% url 'reviews:list' %}" {% if namespace == 'reviews' %}aria-current="page"{% endif %}>Оценки</a>
+      </div>
+    {% endwith %}
+  </nav>
+</header>

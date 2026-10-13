@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Каталог фильмов{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <p class="eyebrow">Найдите свою следующую историю</p>
+    <h1>Каталог фильмов</h1>
+    <p>От фантастики до драмы — выбирайте то, что нравится вам.</p>
+  </div>
+  <form class="filter-form" action="{% url 'catalog:list' %}" method="get" role="search">
+    <div class="filter-field">
+      <label for="query">Название фильма</label>
+      <input class="form-control" id="query" name="q" value="{{ query }}" placeholder="Например, Матрица" type="search">
+    </div>
+    <div class="filter-field">
+      <label for="genre">Жанр</label>
+      <select class="form-select" id="genre" name="genre">
+        <option value="">Все жанры</option>
+        {% for genre in genres %}
+          <option value="{{ genre }}" {% if selected_genre == genre %}selected{% endif %}>{{ genre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Найти фильм</button>
+    {% if query or selected_genre %}
+      <a class="text-link" href="{% url 'catalog:list' %}">Сбросить</a>
+    {% endif %}
+  </form>
+  <div class="results-heading"><p>Найдено: <strong>{{ movies|length }}</strong></p><span>По убыванию рейтинга</span></div>
+  <div class="movie-grid">
+    {% for movie in movies %}
+      {% include "catalog/includes/movie_card.html" with movie=movie only %}
+    {% empty %}
+      <div class="empty-state">
+        <h2>Фильмы не найдены</h2>
+        <p>Попробуйте другое название или выберите другой жанр. Возможно, каталог пока пуст.</p>
+        <a href="{% url 'catalog:list' %}">Показать весь каталог</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

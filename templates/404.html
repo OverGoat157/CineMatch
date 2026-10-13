@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена{% endblock %}
+{% block content %}
+  <section class="empty-state error-page">
+    <p class="eyebrow">Ошибка 404</p>
+    <h1>Кажется, этот кадр потерялся</h1>
+    <p>Страница или запись не найдена. Выберите другой фильм в каталоге.</p>
+    <a class="btn btn-primary" href="{% url 'catalog:list' %}">К фильмам</a>
+    <a class="btn btn-outline-secondary" href="{% url 'homepage:index' %}">На главную</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Кино на ваш вкус{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Вечер начинается с хорошего кино</p>
+      <h1>Меньше поиска.<br>Больше <span>кино.</span></h1>
+      <p class="hero-description">Истории, к которым хочется возвращаться. Найдите фильм под настроение и загляните в оценки зрителей.</p>
+      <a class="btn btn-primary" href="{% url 'catalog:list' %}">Выбрать фильм <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{% url 'reviews:list' %}">Посмотреть оценки →</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="play-symbol">▶</div>
+      <span class="art-caption">CINEMATCH / ВРЕМЯ КИНО</span>
+    </div>
+  </section>
+  <div class="catalog-facts">
+    <span><strong>{{ movie_count }}</strong> фильмов в каталоге</span>
+    <span><strong>{{ rating_count }}</strong> пользовательских оценок</span>
+    <span>{{ today|date:"d.m.Y" }}</span>
+  </div>
+  <section aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Начните с лучшего</p><h2 id="featured-title">Высокий рейтинг, сильные истории</h2></div>
+      <a class="text-link" href="{% url 'catalog:list' %}">Весь каталог →</a>
+    </div>
+    <div class="movie-grid">
+      {% for movie in movies %}
+        {% include "catalog/includes/movie_card.html" with movie=movie only %}
+      {% empty %}
+        <p class="empty-state">Фильмов пока нет.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

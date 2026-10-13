@@ -3,18 +3,26 @@
 import json
 
 import pytest
+from django.contrib.staticfiles import finders
 from django.test import override_settings
 from django.urls import reverse
 
 
-@pytest.mark.parametrize("url", [
-    "/", "/movies/", "/movies/1/", "/ratings/", "/ratings/1/",
+@pytest.mark.parametrize("url, template", [
+    ("/", "homepage/index.html"),
+    ("/movies/", "catalog/movie_list.html"),
+    ("/movies/1/", "catalog/movie_detail.html"),
+    ("/ratings/", "reviews/rating_list.html"),
+    ("/ratings/1/", "reviews/rating_detail.html"),
 ])
-def test_pages_are_available(client, url):
+def test_pages_are_available(client, url, template):
     response = client.get(url)
     assert response.status_code == 200
     assert response["Content-Type"] == "text/html; charset=utf-8"
     assert 'lang="ru"' in response.content.decode()
+    assert template in [item.name for item in response.templates]
+    assert "base.html" in [item.name for item in response.templates]
+    assert "includes/navigation.html" in [t.name for t in response.templates]
 
 
 @pytest.mark.parametrize("debug", [True, False])
@@ -65,5 +73,42 @@ def test_empty_collections_still_return_pages(client, tmp_path):
     for name in ("movies", "users", "ratings"):
         (tmp_path / f"{name}.json").write_text("[]", encoding="utf-8")
     with override_settings(DATA_DIR=tmp_path):
-        assert client.get("/movies/").status_code == 200
-        assert client.get("/ratings/").status_code == 200
+        movies = client.get("/movies/")
+        ratings = client.get("/ratings/")
+        assert movies.status_code == ratings.status_code == 200
+        assert "Фильмы не найдены" in movies.content.decode()
+        assert "Оценок пока нет" in ratings.content.decode()
+        assert client.get("/").status_code == 200
+
+
+def test_search_and_genre_filter_work_together(client):
+    response = client.get("/movies/", {"q": "  МАТРИЦА  ",
+                                       "genre": "Фантастика"})
+    assert [movie.id for movie in response.context["movies"]] == [5]
+    assert response.context["query"] == "МАТРИЦА"
+    assert 'href="/movies/5/"' in response.content.decode()
+    response = client.get("/movies/", {"q": "Матрица", "genre": "Драма"})
+    assert response.context["movies"] == []
+    assert "Фильмы не найдены" in response.content.decode()
+
+
+def test_catalog_is_sorted_by_rating(client):
+    response = client.get("/movies/")
+    scores = [movie.rating for movie in response.context["movies"]]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_custom_404_uses_shared_template(client):
+    with override_settings(DEBUG=False):
+        response = client.get("/movies/999999/")
+    assert response.status_code == 404
+    assert "404.html" in [item.name for item in response.templates]
+    assert 'href="/movies/"' in response.content.decode()
+
+
+def test_static_assets_are_found_and_linked(client):
+    html = client.get("/").content.decode()
+    for path in ("homepage/css/style.css", "homepage/js/main.js",
+                 "homepage/img/logo.svg"):
+        assert finders.find(path) is not None
+        assert f"/static/{path}" in html

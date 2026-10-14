@@ -8,16 +8,16 @@
     <p class="detail-score">{{ rating.score }} <span>/ 10</span></p>
     {% include "reviews/includes/rating_status.html" with rating=rating only %}
     <dl class="facts-list">
-      <div><dt>Фильм</dt><dd><a href="{% url 'catalog:detail' rating.movie.id %}">{{ rating.movie.title }}</a></dd></div>
-      <div><dt>Зритель</dt><dd>{{ rating.user.name }}</dd></div>
-      <div><dt>Любимый жанр зрителя</dt><dd>{{ rating.user.favorite_genre|default:"Не указан" }}</dd></div>
-      <div><dt>Предпочитаемый рейтинг</dt><dd>от {{ rating.user.min_rating|floatformat:1 }}</dd></div>
+      <div><dt>Фильм</dt><dd><a href="{% url 'catalog:detail' rating.movie_id %}">{{ rating.movie_title }}</a></dd></div>
+      <div><dt>Зритель</dt><dd>{{ rating.user_name }}</dd></div>
+      <div><dt>Любимый жанр зрителя</dt><dd>{{ rating.favorite_genre|default:"Не указан" }}</dd></div>
+      <div><dt>Предпочитаемый рейтинг</dt><dd>от {{ rating.min_rating|floatformat:1 }}</dd></div>
     </dl>
     {% if rating.is_cancelled %}
       <p class="recommendation-note">Зритель отменил оценку. Запись сохранена в истории и не мешает оценить фильм заново.</p>
     {% else %}
       <p class="recommendation-note">Это активная оценка. Повторная активная оценка того же фильма этим зрителем запрещена.</p>
     {% endif %}
-    <a class="btn btn-primary" href="{% url 'catalog:detail' rating.movie.id %}">Открыть фильм</a>
+    <a class="btn btn-primary" href="{% url 'catalog:detail' rating.movie_id %}">Открыть фильм</a>
   </article>
 {% endblock %}

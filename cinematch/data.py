@@ -1,18 +1,23 @@
-"""Связь веб-представлений с JSON-хранилищем и объектами ПР3."""
+"""Адаптер SQL-слоя к настройкам Django. JSON здесь больше не читается."""
+
+import sqlite3
 
 from django.conf import settings
 
-from models import Movie, Rating
-from storage import load_movies, load_ratings, load_users
+from db import queries
+from db.queries import Parameters
 
 
-def get_movies() -> list[Movie]:
-    """Загрузить актуальный каталог независимо от рабочего каталога."""
-    return load_movies(str(settings.DATA_DIR / "movies.json"))
+def fetch_all(name: str, parameters: Parameters = ()) -> list[sqlite3.Row]:
+    return queries.fetch_all(name, parameters, settings.SQL_DATABASE_PATH)
 
 
-def get_ratings() -> list[Rating]:
-    """Восстановить оценки вместе со связанными фильмами и пользователями."""
-    movies = get_movies()
-    users = load_users(str(settings.DATA_DIR / "users.json"))
-    return load_ratings(str(settings.DATA_DIR / "ratings.json"), movies, users)
+def fetch_one(name: str, parameters: Parameters = ()) -> sqlite3.Row | None:
+    return queries.fetch_one(name, parameters, settings.SQL_DATABASE_PATH)
+
+
+def get_count(name: str) -> int:
+    """COUNT всегда возвращает строку, даже для пустой таблицы."""
+    row = fetch_one(name)
+    assert row is not None
+    return int(row["total"])

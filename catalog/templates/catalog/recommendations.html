@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Что посмотреть{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <p class="eyebrow">Кино под ваши предпочтения</p>
+    <h1>Что посмотреть?</h1>
+    <p>Подбираем любимый жанр и подходящий рейтинг. Фильмы с активной оценкой выбранного зрителя исключены.</p>
+  </div>
+  {% if users %}
+    <form class="filter-form" action="{% url 'catalog:recommendations' %}" method="get">
+      <div class="filter-field">
+        <label for="viewer">Для кого выбираем фильм?</label>
+        <select class="form-select" id="viewer" name="user_id" required>
+          <option value="">Выберите зрителя</option>
+          {% for user in users %}
+            <option value="{{ user.id }}" {% if selected_user.id == user.id %}selected{% endif %}>{{ user.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">Подобрать фильмы</button>
+    </form>
+    {% if selected_user %}
+      <div class="results-heading">
+        <p>{{ selected_user.name }}: {{ selected_user.favorite_genre }}, рейтинг от {{ selected_user.min_rating|floatformat:1 }}</p>
+        <span>Найдено: {{ movies|length }}</span>
+      </div>
+      <div class="movie-grid">
+        {% for movie in movies %}
+          {% include "catalog/includes/movie_card.html" with movie=movie only %}
+        {% empty %}
+          <div class="empty-state"><h2>Подходящих фильмов пока нет</h2><p>Все подходящие фильмы уже оценены или каталог не содержит фильмов с такими предпочтениями.</p></div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="recommendation-note">Выберите зрителя, чтобы увидеть персональную подборку.</p>
+    {% endif %}
+  {% else %}
+    <div class="empty-state"><h2>Зрителей пока нет</h2><p>Подбор станет доступен после появления зрителей в каталоге.</p></div>
+  {% endif %}
+{% endblock %}

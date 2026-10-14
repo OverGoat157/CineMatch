@@ -17,7 +17,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 90px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 25px; text-decoration: none; letter-spacing: -1px; }
 .brand-dot { color: var(--accent); margin-left: -8px; }
-.nav-links { display: flex; gap: 30px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 15px 25px; }
 .nav-links a { text-decoration: none; padding-block: 10px; color: var(--muted); }
 .nav-links a[aria-current="page"] { color: var(--ink); box-shadow: 0 2px var(--accent); }
 .page-content { padding-top: 46px; padding-bottom: 80px; min-height: calc(100vh - 183px); }
@@ -83,7 +83,7 @@ a.movie-art:hover { color: white; filter: brightness(1.08); }
 .facts-list dt { color: var(--muted); font-weight: 400; }
 .facts-list dd { margin: 0; text-align: right; }
 .recommendation-note { padding: 18px; border-left: 3px solid #75968b; background: #eaf0e8; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; margin-bottom: 25px; }
-.rating-list { display: grid; gap: 14px; }
+.rating-list { display: grid; gap: 14px; margin-top: 24px; }
 .rating-row { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; border: 1px solid var(--line); border-radius: 10px; padding: 25px; background: #fffdf8; }
 .rating-number { color: var(--accent); font-size: 30px; font-weight: 750; }
 .rating-number span { color: var(--muted); font-size: 12px; font-weight: 400; }
@@ -98,6 +98,12 @@ a.movie-art:hover { color: white; filter: brightness(1.08); }
 .error-page { margin-top: 40px; padding-block: 65px; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; gap: 20px; padding-block: 30px; color: var(--muted); font-size: 12px; }
+.stats-section { margin-top: 38px; }
+.stats-section h2 { margin-bottom: 20px; }
+.stats-table-wrapper { overflow-x: auto; margin-top: 20px; }
+.stats-table { width: 100%; border-collapse: collapse; background: #fffdf8; font-size: 14px; }
+.stats-table th, .stats-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.stats-table th { color: var(--muted); font-weight: 650; }
 @media (max-width: 800px) {
   .hero { gap: 25px; }
   .hero-art { height: 300px; }

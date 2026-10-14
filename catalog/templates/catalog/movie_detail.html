@@ -15,7 +15,7 @@
       <dl class="facts-list">
         <div><dt>Год выпуска</dt><dd>{{ movie.year }}</dd></div>
         <div><dt>Длительность</dt><dd>{{ movie.duration }} мин.</dd></div>
-        <div><dt>Возраст фильма</dt><dd>{{ movie.get_age }} лет</dd></div>
+        <div><dt>Возраст фильма</dt><dd>{{ movie.age }} лет</dd></div>
         <div><dt>Жанр</dt><dd>{{ movie.genre|default:"Не указан" }}</dd></div>
       </dl>
       {% if movie.rating >= 8 %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <p class="eyebrow">Каталог в цифрах</p>
+    <h1>Статистика CineMatch</h1>
+    <p>Средние оценки зрителей вычисляются только по активным оценкам.</p>
+  </div>
+  <div class="catalog-facts">
+    <span>Фильмов: <strong>{{ movie_count }}</strong></span>
+    <span>Всего оценок: <strong>{{ rating_count }}</strong></span>
+    <span>Активных: <strong>{{ active_count }}</strong></span>
+  </div>
+  <section class="stats-section" aria-labelledby="genres-title">
+    <h2 id="genres-title">Фильмы по жанрам</h2>
+    <div class="stats-table-wrapper">
+      <table class="stats-table">
+        <thead><tr><th scope="col">Жанр</th><th scope="col">Фильмов</th><th scope="col">Средний рейтинг каталога</th></tr></thead>
+        <tbody>
+          {% for row in genre_stats %}
+            <tr><td>{{ row.genre }}</td><td>{{ row.movie_count }}</td><td>{{ row.avg_rating|floatformat:1 }}</td></tr>
+          {% empty %}
+            <tr><td colspan="3">В каталоге пока нет фильмов.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="stats-section" aria-labelledby="movies-title">
+    <h2 id="movies-title">Оценки по фильмам</h2>
+    <form class="filter-form" action="{% url 'homepage:statistics' %}" method="get">
+      <div class="filter-field">
+        <label for="min-count">Минимум активных оценок</label>
+        <input class="form-control" id="min-count" name="min_count" type="number" min="0" max="1000000" value="{{ min_count }}" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Показать</button>
+    </form>
+    <div class="stats-table-wrapper">
+      <table class="stats-table">
+        <thead><tr><th scope="col">Фильм</th><th scope="col">Активных оценок</th><th scope="col">Средняя оценка зрителей</th></tr></thead>
+        <tbody>
+          {% for row in movie_stats %}
+            <tr><td><a href="{% url 'catalog:detail' row.id %}">{{ row.title }}</a></td><td>{{ row.rating_count }}</td><td>{{ row.avg_score|floatformat:1|default:"—" }}</td></tr>
+          {% empty %}
+            <tr><td colspan="3">Фильмы с таким количеством оценок не найдены.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="stats-section" aria-labelledby="users-title">
+    <h2 id="users-title">Активность зрителей</h2>
+    <div class="stats-table-wrapper">
+      <table class="stats-table">
+        <thead><tr><th scope="col">Зритель</th><th scope="col">Активных оценок</th><th scope="col">Средняя оценка</th></tr></thead>
+        <tbody>
+          {% for row in user_stats %}
+            <tr><td>{{ row.name }}</td><td>{{ row.rating_count }}</td><td>{{ row.avg_score|floatformat:1|default:"—" }}</td></tr>
+          {% empty %}
+            <tr><td colspan="3">Зрителей пока нет.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

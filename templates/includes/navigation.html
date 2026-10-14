@@ -5,11 +5,13 @@
       <img src="{% static 'homepage/img/logo.svg' %}" alt="" width="34" height="34">
       CineMatch<span class="brand-dot">.</span>
     </a>
-    {% with namespace=request.resolver_match.namespace %}
+    {% with namespace=request.resolver_match.namespace route=request.resolver_match.url_name %}
       <div class="nav-links">
-        <a href="{% url 'homepage:index' %}" {% if namespace == 'homepage' %}aria-current="page"{% endif %}>Главная</a>
-        <a href="{% url 'catalog:list' %}" {% if namespace == 'catalog' %}aria-current="page"{% endif %}>Фильмы</a>
+        <a href="{% url 'homepage:index' %}" {% if namespace == 'homepage' and route == 'index' %}aria-current="page"{% endif %}>Главная</a>
+        <a href="{% url 'catalog:list' %}" {% if namespace == 'catalog' and route != 'recommendations' %}aria-current="page"{% endif %}>Фильмы</a>
         <a href="{% url 'reviews:list' %}" {% if namespace == 'reviews' %}aria-current="page"{% endif %}>Оценки</a>
+        <a href="{% url 'catalog:recommendations' %}" {% if namespace == 'catalog' and route == 'recommendations' %}aria-current="page"{% endif %}>Подбор</a>
+        <a href="{% url 'homepage:statistics' %}" {% if namespace == 'homepage' and route == 'statistics' %}aria-current="page"{% endif %}>Статистика</a>
       </div>
     {% endwith %}
   </nav>

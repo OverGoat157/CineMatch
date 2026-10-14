@@ -1,10 +1,11 @@
-"""Настройки учебного веб-приложения; данные ПР3 остаются в JSON."""
+"""Настройки CineMatch: веб-данные ПР7 читаются SQLite через sqlite3."""
 
 import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
+SQL_DATABASE_PATH = DATA_DIR / "cinematch.sqlite"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "cinematch-local-study-only")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
@@ -40,7 +41,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "cinematch.wsgi.application"
 ASGI_APPLICATION = "cinematch.asgi.application"
 
-# Служебная настройка на будущие работы. ORM и миграции пока не нужны.
+# Служебная база Django отдельно от SQL_DATABASE_PATH. ORM пока не нужен.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",

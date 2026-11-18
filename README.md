@@ -194,3 +194,10 @@ Django Debug Toolbar включается только через `DJANGO_DEBUG_
 
 Для локального показа собственной страницы 404: `DJANGO_DEBUG=0`.
 В production нужны отдельные настройки сервера, статики и media.
+
+Сборка документов (не нужна для запуска сайта):
+
+```bash
+pip install -r workflow/requirements-docs.txt
+python workflow/build_documents.py
+```

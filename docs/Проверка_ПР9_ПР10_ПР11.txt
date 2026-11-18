@@ -1,0 +1,40 @@
+CineMatch — фактический вывод команд проверки
+2026-11-18T21:22:04.990328+03:00
+/home/overgoat/study/movie-rec
+
+$ .venv/bin/python manage.py check
+System check identified no issues (0 silenced).
+
+Код завершения: 0
+
+$ .venv/bin/python manage.py makemigrations --check --dry-run
+No changes detected
+
+Код завершения: 0
+
+$ .venv/bin/python manage.py showmigrations catalog reviews
+catalog
+ [X] 0001_initial
+ [X] 0002_movie_is_long_movie_slug_viewer_name_search
+ [X] 0003_movie_poster
+reviews
+ [X] 0001_initial
+ [X] 0002_alter_rating_options_and_more
+
+Код завершения: 0
+
+$ .venv/bin/pytest -q
+........................................................................ [ 61%]
+..............................................                           [100%]
+118 passed in 4.14s
+
+Код завершения: 0
+
+$ .venv/bin/flake8
+
+Код завершения: 0
+
+$ .venv/bin/mypy .
+Success: no issues found in 54 source files
+
+Код завершения: 0

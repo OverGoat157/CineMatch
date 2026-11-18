@@ -83,6 +83,11 @@ class Rating(models.Model):
     def is_cancelled(self):
         return self.status == self.Status.CANCELLED
 
+    def cancel(self):
+        if self.status == self.Status.ACTIVE:
+            self.status = self.Status.CANCELLED
+            self.save(update_fields=["status"])
+
     def clean(self):
         super().clean()
         if self.reviewed_on and self.reviewed_on > timezone.localdate():

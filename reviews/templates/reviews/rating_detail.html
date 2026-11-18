@@ -19,6 +19,11 @@
     {% else %}
       <p class="recommendation-note">Это активная оценка. Повторная активная оценка того же фильма этим зрителем запрещена.</p>
     {% endif %}
+    {% if rating.status == 'active' %}
+      <div class="form-actions"><a class="btn btn-primary" href="{% url 'reviews:edit' rating.id %}">Изменить оценку</a>
+        <form method="post" action="{% url 'reviews:cancel' rating.id %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">Отменить оценку</button></form>
+      </div>
+    {% endif %}
     <a class="btn btn-primary" href="{% url 'catalog:detail' rating.movie_id %}">Открыть фильм</a>
   </article>
 {% endblock %}

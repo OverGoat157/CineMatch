@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Каталог фильмов{% include "includes/pagination.html" %}
+{% block title %}Каталог фильмов
 {% endblock %}
 {% block content %}
   <div class="page-heading">
@@ -7,6 +7,7 @@
     <h1>Каталог фильмов</h1>
     <p>От фантастики до драмы — выбирайте то, что нравится вам.</p>
   </div>
+  <p><a class="btn btn-primary" href="{% url 'catalog:create' %}">Добавить фильм</a></p>
   <form class="filter-form" action="{% url 'catalog:list' %}" method="get" role="search">
     <div class="filter-field">
       <label for="query">Название фильма</label>

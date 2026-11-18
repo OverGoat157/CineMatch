@@ -7,3 +7,5 @@ docs/
 .ruff_cache/
 db.sqlite3
 staticfiles/
+media/
+.local/

@@ -20,7 +20,7 @@ class MovieAdmin(admin.ModelAdmin):
     readonly_fields = ("id", "slug", "is_long")
     inlines = (RatingInline,)
     fieldsets = (
-        ("Фильм", {"fields": ("id", "title", "genre", "year")}),
+        ("Фильм", {"fields": ("id", "title", "genre", "year", "poster")}),
         ("Параметры", {"fields": ("rating", "duration", "is_long")}),
         ("Адрес", {"fields": ("slug",), "classes": ("collapse",)}),
     )

@@ -23,6 +23,9 @@ class Movie(models.Model):
         "длительность, мин.", validators=[MinValueValidator(1)],
         help_text="Длительность фильма в минутах, не менее 1.",
     )
+    poster = models.ImageField(
+        "постер", upload_to="posters/%Y/%m/", blank=True,
+    )
     slug = models.SlugField(
         "адрес", max_length=240, unique=True, blank=True, allow_unicode=True,
     )

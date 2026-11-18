@@ -1,6 +1,9 @@
 """Каталог и рекомендации на Django ORM."""
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import MovieForm
 
 from catalog.models import Movie, Viewer
 from cinematch.orm import movie_search, recommendations_for
@@ -57,3 +60,32 @@ def recommendations(request: HttpRequest) -> HttpResponse:
 def movie_detail_slug(request: HttpRequest, slug: str) -> HttpResponse:
     movie = get_object_or_404(Movie, slug=slug)
     return render(request, "catalog/movie_detail.html", {"movie": movie})
+
+
+def movie_create(request: HttpRequest) -> HttpResponse:
+    form = MovieForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+    )
+    if request.method == "POST" and form.is_valid():
+        movie = form.save()
+        messages.success(request, "Фильм добавлен.")
+        return redirect(movie)
+    return render(request, "catalog/movie_form.html", {
+        "form": form, "title": "Добавить фильм",
+    })
+
+
+def movie_edit(request: HttpRequest, movie_id: int) -> HttpResponse:
+    movie = get_object_or_404(Movie, pk=movie_id)
+    form = MovieForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None, instance=movie,
+    )
+    if request.method == "POST" and form.is_valid():
+        movie = form.save()
+        messages.success(request, "Фильм изменён.")
+        return redirect(movie)
+    return render(request, "catalog/movie_form.html", {
+        "form": form, "title": "Изменить фильм", "movie": movie,
+    })

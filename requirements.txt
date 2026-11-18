@@ -4,3 +4,4 @@ mypy>=1.0
 Django>=5.2,<5.3
 pytest-django>=4.9,<5
 django-debug-toolbar>=5,<7
+Pillow>=11,<13

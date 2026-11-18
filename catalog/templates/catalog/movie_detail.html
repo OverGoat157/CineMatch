@@ -3,11 +3,13 @@
 {% block content %}
   <a class="text-link back-link" href="{% url 'catalog:list' %}">← В каталог</a>
   <article class="detail-layout">
+    {% if movie.poster %}<img class="detail-poster" src="{{ movie.poster.url }}" alt="Постер фильма {{ movie.title }}">{% else %}
     <div class="detail-art movie-art" aria-hidden="true">
       <span class="movie-year">{{ movie.year }}</span>
       <span class="movie-art-title">{{ movie.title }}</span>
       <span class="movie-art-genre">CINEMATCH COLLECTION</span>
     </div>
+    {% endif %}
     <div class="detail-info">
       <p class="eyebrow">{{ movie.genre }}</p>
       <h1>{{ movie.title }}</h1>
@@ -24,6 +26,7 @@
       {% else %}
         <p class="recommendation-note">У каждой истории есть свой зритель. Возможно, это ваш фильм.</p>
       {% endif %}
+      <p><a class="text-link" href="{% url 'catalog:edit' movie.id %}">Изменить фильм и постер</a></p>
       <a class="btn btn-primary" href="{% url 'reviews:list' %}">Посмотреть оценки зрителей</a>
     </div>
   </article>

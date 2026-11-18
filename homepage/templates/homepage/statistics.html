@@ -11,6 +11,7 @@
     <span>Всего оценок: <strong>{{ rating_count }}</strong></span>
     <span>Активных: <strong>{{ active_count }}</strong></span>
   </div>
+  <p>Годы: {{ catalog_summary.min_year|default:"—" }}–{{ catalog_summary.max_year|default:"—" }}. Общая длительность: {{ catalog_summary.total_duration|default:0 }} мин.</p>
   <section class="stats-section" aria-labelledby="genres-title">
     <h2 id="genres-title">Фильмы по жанрам</h2>
     <div class="stats-table-wrapper">

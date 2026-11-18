@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Оценки фильмов{% endblock %}
+{% block title %}Оценки фильмов{% include "includes/pagination.html" %}
+{% endblock %}
 {% block content %}
   <div class="page-heading">
     <p class="eyebrow">У каждого зрителя — свой взгляд</p>
     <h1>Оценки фильмов</h1>
-    <p>Все оценки: {{ ratings|length }}. Отменённые оценки сохраняются в истории.</p>
+    <p>Все оценки: {{ page_obj.paginator.count }}. Отменённые оценки сохраняются в истории.</p>
   </div>
   <form class="filter-form" action="{% url 'reviews:list' %}" method="get">
     <div class="filter-field">
@@ -15,6 +16,9 @@
         <option value="cancelled" {% if selected_status == 'cancelled' %}selected{% endif %}>Отменённые</option>
       </select>
     </div>
+    <div class="filter-field"><label for="rating-q">Фильм или зритель</label><input id="rating-q" class="form-control" name="q" value="{{ query }}"></div>
+    <div class="filter-field"><label for="rating-sort">Сортировка</label><select id="rating-sort" class="form-select" name="sort"><option value="newest">Сначала новые</option><option value="score" {% if selected_sort == 'score' %}selected{% endif %}>По оценке</option><option value="movie" {% if selected_sort == 'movie' %}selected{% endif %}>По фильму</option><option value="viewer" {% if selected_sort == 'viewer' %}selected{% endif %}>По зрителю</option></select></div>
+    <a href="{% url 'reviews:list' %}">Сбросить</a>
     <button class="btn btn-primary" type="submit">Показать</button>
   </form>
   <div class="rating-list">
@@ -22,8 +26,8 @@
       <article class="rating-row">
         <div class="rating-number">{{ rating.score }}<span>/10</span></div>
         <div class="rating-description">
-          <h2><a href="{% url 'catalog:detail' rating.movie_id %}">{{ rating.movie_title }}</a></h2>
-          <p>{{ rating.user_name }} · {{ rating.movie_year }}</p>
+          <h2><a href="{% url 'catalog:detail' rating.movie_id %}">{{ rating.movie.title }}</a></h2>
+          <p>{{ rating.user.name }} · {{ rating.movie.year }}</p>
         </div>
         {% include "reviews/includes/rating_status.html" with rating=rating only %}
         <a class="text-link" href="{% url 'reviews:detail' rating.id %}" aria-label="Подробнее об оценке № {{ rating.id }}">Подробнее ↗</a>
@@ -32,4 +36,5 @@
       <div class="empty-state"><h2>Оценок пока нет</h2><p>Для выбранного статуса нет записей. Посмотрите все оценки или каталог фильмов.</p><a href="{% url 'reviews:list' %}">Все оценки</a></div>
     {% endfor %}
   </div>
+{% include "includes/pagination.html" %}
 {% endblock %}

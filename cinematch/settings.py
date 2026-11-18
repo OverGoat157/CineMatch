@@ -1,4 +1,4 @@
-"""Настройки CineMatch: веб-данные ПР7 читаются SQLite через sqlite3."""
+"""Настройки CineMatch: ORM, Admin и формы ПР9–ПР11."""
 
 import os
 from pathlib import Path
@@ -12,6 +12,11 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 
 INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
     "django.contrib.staticfiles",
     "homepage.apps.HomepageConfig",
     "catalog.apps.CatalogConfig",
@@ -20,8 +25,11 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -34,6 +42,8 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
@@ -41,11 +51,13 @@ TEMPLATES = [
 WSGI_APPLICATION = "cinematch.wsgi.application"
 ASGI_APPLICATION = "cinematch.asgi.application"
 
-# Служебная база Django отдельно от SQL_DATABASE_PATH. ORM пока не нужен.
+# База ORM отдельно от неизменяемого снимка ПР7.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": os.environ.get(
+            "DJANGO_DATABASE_PATH", BASE_DIR / "db.sqlite3",
+        ),
     },
 }
 LANGUAGE_CODE = "ru-ru"

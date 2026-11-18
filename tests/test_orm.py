@@ -70,7 +70,7 @@ def test_database_checks_score(orm_data, score):
 def test_cancelled_and_other_viewer_do_not_block_recommendations(orm_data):
     viewer = Viewer.objects.get(pk=1)
     original = Rating.objects.get(pk=1)
-    original.is_cancelled = True
+    original.status = Rating.Status.CANCELLED
     original.save()
     Rating.objects.create(movie_id=2, user_id=2, score=8)
     assert set(recommendations_for(viewer).values_list('id', flat=True)) == {

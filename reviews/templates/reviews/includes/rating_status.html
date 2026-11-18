@@ -1,5 +1,1 @@
-{% if rating.is_cancelled %}
-  <span class="rating-status status-cancelled">Отменена</span>
-{% else %}
-  <span class="rating-status status-active">Активна</span>
-{% endif %}
+<span class="status-badge {% if rating.status == 'active' %}status-active{% else %}status-cancelled{% endif %}">{{ rating.get_status_display }}</span>

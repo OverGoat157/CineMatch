@@ -13,8 +13,9 @@
       <div><dt>Любимый жанр зрителя</dt><dd>{{ rating.user.favorite_genre|default:"Не указан" }}</dd></div>
       <div><dt>Предпочитаемый рейтинг</dt><dd>от {{ rating.user.min_rating|floatformat:1 }}</dd></div>
     </dl>
-    {% if rating.is_cancelled %}
-      <p class="recommendation-note">Зритель отменил оценку. Запись сохранена в истории и не мешает оценить фильм заново.</p>
+    <p>Дата просмотра: {{ rating.reviewed_on|date:"d.m.Y" }}</p>
+    {% if rating.status != "active" %}
+      <p class="recommendation-note">Оценка неактивна. Запись сохранена в истории и не мешает оценить фильм заново.</p>
     {% else %}
       <p class="recommendation-note">Это активная оценка. Повторная активная оценка того же фильма этим зрителем запрещена.</p>
     {% endif %}

@@ -16,7 +16,7 @@ def rating_list(request: HttpRequest) -> HttpResponse:
     status = request.GET.get("status", "all")
     sort = request.GET.get("sort", "newest")
     query = request.GET.get("q", "").strip()
-    if status not in {"all", "active", "cancelled"} \
+    if status not in {"all", *Rating.Status.values} \
             or sort not in RATING_SORTS:
         return HttpResponseBadRequest("Некорректный фильтр или сортировка")
     ratings = rating_search(query, status).order_by(*RATING_SORTS[sort])

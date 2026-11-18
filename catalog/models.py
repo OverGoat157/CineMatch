@@ -1,9 +1,12 @@
 """Фильмы и зрители CineMatch (ORM-слой вместо SQL ПР7)."""
 
+from uuid import uuid4
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import slugify
 
 
 class Movie(models.Model):
@@ -19,6 +22,17 @@ class Movie(models.Model):
     duration = models.PositiveIntegerField(
         "длительность, мин.", validators=[MinValueValidator(1)],
         help_text="Длительность фильма в минутах, не менее 1.",
+    )
+    slug = models.SlugField(
+        "адрес", max_length=240, unique=True, blank=True, allow_unicode=True,
+    )
+    is_long = models.GeneratedField(
+        verbose_name="от 150 минут",
+        expression=models.Case(
+            models.When(duration__gte=150, then=models.Value(True)),
+            default=models.Value(False), output_field=models.BooleanField(),
+        ),
+        output_field=models.BooleanField(), db_persist=True,
     )
     title_search = models.CharField(max_length=200, editable=False, blank=True)
     genre_search = models.CharField(max_length=100, editable=False, blank=True)
@@ -48,22 +62,28 @@ class Movie(models.Model):
         return timezone.localdate().year - self.year
 
     def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title, allow_unicode=True)[:200] or "film"
+            self.slug = f"{base}-{uuid4().hex[:12]}"
         self.title_search = self.title.casefold()
         self.genre_search = self.genre.casefold()
         if kwargs.get("update_fields") is not None:
             kwargs["update_fields"] = set(kwargs["update_fields"]) | {
-                "title_search", "genre_search",
+                "title_search", "genre_search", "slug",
             }
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
-        return reverse("catalog:detail", args=[self.pk])
+        return reverse("catalog:detail_slug", kwargs={"slug": self.slug})
 
 
 class Viewer(models.Model):
     """Зритель предметной области; это не учётная запись Django Auth."""
 
     name = models.CharField("имя", max_length=100)
+    name_search = models.CharField(
+        max_length=100, editable=False, blank=True,
+    )
     favorite_genre = models.CharField("любимый жанр", max_length=100)
     min_rating = models.FloatField(
         "минимальный рейтинг", default=0,
@@ -81,3 +101,11 @@ class Viewer(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        self.name_search = self.name.casefold()
+        if kwargs.get("update_fields") is not None:
+            kwargs["update_fields"] = set(kwargs["update_fields"]) | {
+                "name_search",
+            }
+        super().save(*args, **kwargs)

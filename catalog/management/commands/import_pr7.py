@@ -45,8 +45,12 @@ class Command(BaseCommand):
                     viewer.save()
                 for row in conn.execute("SELECT * FROM ratings"):
                     rating = Rating(**{key: row[key] for key in (
-                        "id", "movie_id", "user_id", "score", "is_cancelled",
+                        "id", "movie_id", "user_id", "score",
                     )})
+                    rating.status = (
+                        Rating.Status.CANCELLED if row["is_cancelled"]
+                        else Rating.Status.ACTIVE
+                    )
                     rating.full_clean()
                     rating.save()
             finally:

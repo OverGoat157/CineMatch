@@ -52,3 +52,8 @@ def recommendations(request: HttpRequest) -> HttpResponse:
         "users": Viewer.objects.all(), "selected_user": selected_user,
         "movies": movies,
     })
+
+
+def movie_detail_slug(request: HttpRequest, slug: str) -> HttpResponse:
+    movie = get_object_or_404(Movie, slug=slug)
+    return render(request, "catalog/movie_detail.html", {"movie": movie})

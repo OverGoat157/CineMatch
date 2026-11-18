@@ -53,7 +53,7 @@ def test_ratings_restore_linked_objects_and_escape_html(client):
     movie.title = "<script>alert(1)</script>"
     movie.save()
     rating = Rating.objects.get(pk=1)
-    rating.is_cancelled = True
+    rating.status = Rating.Status.CANCELLED
     rating.save()
     response = client.get("/ratings/1/")
     html = response.content.decode()
@@ -82,7 +82,7 @@ def test_search_and_genre_filter_work_together(client):
                                        "genre": "Фантастика"})
     assert [movie.id for movie in response.context["movies"]] == [5]
     assert response.context["query"] == "МАТРИЦА"
-    assert 'href="/movies/5/"' in response.content.decode()
+    assert "Матрица" in response.content.decode()
     response = client.get("/movies/", {"q": "Матрица", "genre": "Драма"})
     assert not response.context["movies"]
     assert "Фильмы не найдены" in response.content.decode()

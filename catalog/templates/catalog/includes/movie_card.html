@@ -1,5 +1,5 @@
 <article class="movie-card">
-  <a class="movie-art" href="{% url 'catalog:detail' movie.id %}" aria-label="Подробнее: {{ movie.title }}">
+  <a class="movie-art" href="{{ movie.get_absolute_url }}" aria-label="Подробнее: {{ movie.title }}">
     <span class="movie-year">{{ movie.year }}</span>
     <span class="movie-art-title">{{ movie.title }}</span>
     <span class="movie-art-genre">{{ movie.genre }}</span>
@@ -7,7 +7,7 @@
   </a>
   <div class="movie-card-body">
     <p class="movie-meta">{{ movie.genre }} <span aria-hidden="true">·</span> {{ movie.duration }} мин.</p>
-    <h3><a href="{% url 'catalog:detail' movie.id %}">{{ movie.title }}</a></h3>
-    <a class="text-link" href="{% url 'catalog:detail' movie.id %}">О фильме <span aria-hidden="true">↗</span></a>
+    <h3><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h3>
+    <a class="text-link" href="{{ movie.get_absolute_url }}">О фильме <span aria-hidden="true">↗</span></a>
   </div>
 </article>

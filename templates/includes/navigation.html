@@ -3,7 +3,7 @@
   <nav class="container site-nav" aria-label="Основная навигация">
     <a class="brand" href="{% url 'homepage:index' %}">
       <img src="{% static 'homepage/img/logo.svg' %}" alt="" width="34" height="34">
-      CineMatch<span class="brand-dot">.</span>
+      {{ site_name }}<span class="brand-dot">.</span>
     </a>
     {% with namespace=request.resolver_match.namespace route=request.resolver_match.url_name %}
       <div class="nav-links">

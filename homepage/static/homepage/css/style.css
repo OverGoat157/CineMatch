@@ -143,3 +143,13 @@ a.movie-art:hover { color: white; filter: brightness(1.08); }
 .notification { border: 1px solid #7fbda4; border-radius: 8px; padding: 14px; }
 .detail-poster { width: 100%; max-width: 420px; border-radius: 18px; object-fit: contain; align-self: start; }
 .btn-secondary { border: 1px solid #aaa; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+
+
+.nav-links form { display: inline-flex; margin: 0; }
+.nav-logout { background: transparent; border: 0; color: inherit; padding: 0; }
+.edit-form { max-width: 640px; margin-bottom: 24px; }
+.edit-form input:not([type="checkbox"]), .edit-form select {
+  display: block; width: 100%; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid #536173; background: #182232; color: #fff;
+}
+.nav-links { flex-wrap: wrap; }

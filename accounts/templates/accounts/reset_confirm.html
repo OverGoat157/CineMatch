@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Новый пароль{% endblock %}
+{% block content %}<h1>Новый пароль</h1>{% if validlink %}
+<form method="post" class="edit-form">{% csrf_token %}{% include "includes/form_fields.html" %}<button class="btn btn-primary" type="submit">Сохранить пароль</button></form>
+{% else %}<p>Ссылка недействительна или уже использована.</p><a href="{% url 'accounts:password_reset' %}">Запросить новую ссылку</a>{% endif %}{% endblock %}

@@ -3,12 +3,15 @@ import json
 import secrets
 
 from django.conf import settings
-from django.contrib.auth.models import Group, Permission, User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from catalog.models import Movie, Viewer
 from reviews.models import Rating
+
+User = get_user_model()
 
 
 class Command(BaseCommand):

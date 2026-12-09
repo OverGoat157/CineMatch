@@ -1,11 +1,14 @@
 """Admin: права, защита связей, статусы, slug и вычисляемое поле."""
 import pytest
-from django.contrib.auth.models import Group, Permission, User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.test import Client
 from django.urls import reverse
 
 from catalog.models import Movie, Viewer
 from reviews.models import Rating
+
+User = get_user_model()
 
 pytestmark = pytest.mark.django_db
 

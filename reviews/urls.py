@@ -4,9 +4,15 @@ from . import views
 
 app_name = "reviews"
 urlpatterns = [
-    path("", views.rating_list, name="list"),
-    path("add/", views.rating_create, name="create"),
-    path("<int:rating_id>/edit/", views.rating_edit, name="edit"),
-    path("<int:rating_id>/cancel/", views.rating_cancel, name="cancel"),
-    path("<int:rating_id>/", views.rating_detail, name="detail"),
+    path("", views.RatingListView.as_view(), name="list"),
+    path("add/", views.RatingCreateView.as_view(), name="create"),
+    path(
+        "<int:rating_id>/edit/", views.RatingUpdateView.as_view(), name="edit"
+    ),
+    path(
+        "<int:rating_id>/cancel/",
+        views.RatingCancelView.as_view(),
+        name="cancel",
+    ),
+    path("<int:rating_id>/", views.RatingDetailView.as_view(), name="detail"),
 ]

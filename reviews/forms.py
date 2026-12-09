@@ -44,6 +44,18 @@ class RatingFilterForm(forms.Form):
             field.widget.attrs["class"] = "form-control"
 
 
+class MyRatingFilterForm(RatingFilterForm):
+    user = None
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["q"].label = "Название фильма"
+        self.fields["sort"].choices = [
+            choice for choice in self.fields["sort"].choices
+            if choice[0] != "viewer"
+        ]
+
+
 class RatingForm(forms.ModelForm):
     class Meta:
         model = Rating
@@ -56,8 +68,11 @@ class RatingForm(forms.ModelForm):
             "score": forms.NumberInput(attrs={"min": 1, "max": 10}),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, viewer=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if viewer is not None:
+            self.instance.user = viewer
+            self.fields.pop("user")
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-control"
 
@@ -71,7 +86,9 @@ class RatingForm(forms.ModelForm):
     def clean(self):
         data = super().clean()
         movie = data.get("movie")
-        user = data.get("user")
+        user = data.get("user") or (
+            self.instance.user if self.instance.user_id else None
+        )
         if movie and user:
             duplicates = Rating.objects.active().filter(movie=movie, user=user)
             if self.instance.pk:

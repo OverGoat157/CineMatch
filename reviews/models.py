@@ -39,6 +39,7 @@ class Rating(models.Model):
     )
     score = models.PositiveSmallIntegerField(
         "оценка", validators=[MinValueValidator(1), MaxValueValidator(10)],
+        help_text="Введите целое число от 1 до 10.",
     )
     status = models.CharField(
         "статус", max_length=12, choices=Status.choices, default=Status.ACTIVE,

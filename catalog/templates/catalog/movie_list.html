@@ -7,7 +7,7 @@
     <h1>Каталог фильмов</h1>
     <p>От фантастики до драмы — выбирайте то, что нравится вам.</p>
   </div>
-  <p><a class="btn btn-primary" href="{% url 'catalog:create' %}">Добавить фильм</a></p>
+  {% if perms.catalog.add_movie %}<p>{% if perms.catalog.add_movie %}<a class="btn btn-primary" href="{% url 'catalog:create' %}">Добавить фильм</a>{% endif %}</p>{% endif %}
   <form class="filter-form" action="{% url 'catalog:list' %}" method="get" role="search">
     <div class="filter-field">
       <label for="query">Название фильма</label>

@@ -1,0 +1,19 @@
+{
+  "scenarios": [
+    "registration",
+    "login",
+    "server-owned rating creation",
+    "rating editing",
+    "rating cancellation",
+    "foreign rating hidden",
+    "profile preferences",
+    "mobile390px",
+    "password reset file backend",
+    "CBV pagination",
+    "POST logout",
+    "guest login redirect"
+  ],
+  "javascript_errors": [],
+  "mobile_overflow": false,
+  "course_error": "ERR_CONNECTION_RESET"
+}

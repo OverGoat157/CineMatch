@@ -1,0 +1,10 @@
+09.12.2026
+pytest -q --tb=short: 165 passed
+pytest -q tests/test_migrations.py: 2 passed
+manage.py check: 0 issues
+manage.py makemigrations --check --dry-run: No changes detected
+flake8: passed
+mypy .: passed (67 source files)
+Playwright: 12 scenarios, 0 JavaScript errors
+Source database rows match pre-migration backup.
+Practicum: ERR_CONNECTION_RESET; exercises not marked as completed.

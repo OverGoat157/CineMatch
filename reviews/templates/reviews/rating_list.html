@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Оценки фильмов
+{% block title %}Мои оценки
 {% endblock %}
 {% block content %}
   <div class="page-heading">
     <p class="eyebrow">У каждого зрителя — свой взгляд</p>
-    <h1>Оценки фильмов</h1>
-    <p>Все оценки: {{ page_obj.paginator.count }}. Отменённые оценки сохраняются в истории.</p>
+    <h1>Мои оценки</h1>
+    <p>Мои оценки: {{ page_obj.paginator.count }}. Отменённые оценки сохраняются в истории.</p>
   </div>
   <p><a class="btn btn-primary" href="{% url 'reviews:create' %}">Добавить оценку</a></p>
   <form class="filter-form" action="{% url 'reviews:list' %}" method="get">

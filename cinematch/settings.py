@@ -1,4 +1,4 @@
-"""Настройки CineMatch: ORM, Admin и формы ПР9–ПР11."""
+"""Настройки CineMatch: ORM, CBV и пользовательская подсистема."""
 
 import os
 from pathlib import Path
@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "homepage.apps.HomepageConfig",
     "catalog.apps.CatalogConfig",
     "reviews.apps.ReviewsConfig",
+    "accounts.apps.AccountsConfig",
 ]
 
 MIDDLEWARE = [
@@ -57,7 +58,8 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": os.environ.get(
-            "DJANGO_DATABASE_PATH", BASE_DIR / "db.sqlite3",
+            "DJANGO_DATABASE_PATH",
+            BASE_DIR / "db.sqlite3",
         ),
     },
 }
@@ -79,3 +81,39 @@ if ENABLE_DEBUG_TOOLBAR:
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
+
+
+# Режим нужен только для однократного перехода существующей базы (см. README).
+AUTH_USER_MODEL = (
+    "auth.User"
+    if os.environ.get("CINEMATCH_LEGACY_AUTH") == "1"
+    else "accounts.User"
+)
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "reviews:list"
+LOGOUT_REDIRECT_URL = "homepage:index"
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        ("NAME"): (
+            "django.contrib.auth.password_validation.UserAttributeS"
+            "imilarityValidator"
+        )
+    },
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {
+        ("NAME"): (
+            "django.contrib.auth.password_validation.CommonPassword"
+            "Validator"
+        )
+    },
+    {
+        ("NAME"): (
+            "django.contrib.auth.password_validation.NumericPasswor"
+            "dValidator"
+        )
+    },
+]
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
+DEFAULT_FROM_EMAIL = "CineMatch <noreply@cinematch.local>"
+CSRF_FAILURE_VIEW = "homepage.views.csrf_failure"

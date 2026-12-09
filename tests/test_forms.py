@@ -50,7 +50,7 @@ def test_create_rating_redirects_and_cannot_change_status(client):
 
 @pytest.mark.parametrize('changes, field', [
     ({'score': 11}, 'score'), ({'score': ''}, 'score'),
-    ({'movie': 999999}, 'movie'), ({'user': 'text'}, 'user'),
+    ({'movie': 999999}, 'movie'),
     ({'reviewed_on': 'wrong'}, 'reviewed_on'),
     ({'reviewed_on': '1900-01-01'}, 'reviewed_on'),
 ])
@@ -111,8 +111,9 @@ def test_missing_edit_and_cancel_return_404(client, url):
     assert client.post(url, {}).status_code == 404
 
 
-def test_csrf_required_for_post(orm_data):
+def test_csrf_required_for_post(owner_account):
     browser = Client(enforce_csrf_checks=True, HTTP_HOST='localhost')
+    browser.force_login(owner_account)
     assert browser.post('/ratings/add/', rating_data()).status_code == 403
     browser.get('/ratings/add/')
     token = browser.cookies['csrftoken'].value

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Мой профиль{% endblock %}
+{% block content %}<div class="page-heading"><h1>Мой профиль</h1>
+<p>{{ user.get_full_name|default:user.username }} · {{ user.email }}</p></div>
+<dl class="facts-list"><div><dt>Любимый жанр</dt><dd>{{ viewer.favorite_genre|default:"Не указан" }}</dd></div>
+<div><dt>Рейтинг от</dt><dd>{{ viewer.min_rating }}</dd></div></dl>
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'accounts:profile_edit' %}">Изменить профиль</a>
+<a class="btn btn-secondary" href="{% url 'accounts:password_change' %}">Сменить пароль</a>
+<a class="btn btn-secondary" href="{% url 'reviews:list' %}">Мои оценки</a>
+<a class="btn btn-secondary" href="{% url 'catalog:recommendations' %}?user_id={{ viewer.pk }}">Моя подборка</a></div>{% endblock %}

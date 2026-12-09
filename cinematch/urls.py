@@ -5,9 +5,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+handler403 = "homepage.views.permission_denied"
+handler500 = "homepage.views.server_error"
+
 handler404 = "homepage.views.page_not_found"
 
 urlpatterns = [
+    path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),
     path("", include("homepage.urls")),
     path("movies/", include("catalog.urls")),
